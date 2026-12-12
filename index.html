@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="SPEEDTEST PRO — internet tezligini zamonaviy va qulay o'lchash platformasi.">
+  <title>SPEEDTEST PRO — Internet Speed Test</title>
+  <link rel="preconnect" href="https://speed.cloudflare.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-red"></div>
+  <div class="ambient ambient-yellow"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SPEEDTEST PRO bosh sahifa">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>SPEEDTEST<span class="brand-pro"> PRO</span></span>
+    </a>
+    <nav class="main-nav">
+      <a class="nav-link active" href="#test">Speed test</a>
+      <a class="nav-link" href="#history">Tarix</a>
+      <a class="nav-link" href="#about">Haqida</a>
+    </nav>
+    <div class="top-actions">
+      <span class="live-status"><i></i> Tizim tayyor</span>
+      <button class="icon-button" id="adminOpen" aria-label="Admin panel" title="Admin panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="test">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> INTERNET PERFORMANCE TEST</div>
+        <h1>Internetingiz<br><span>qanchalik tez?</span></h1>
+        <p class="hero-description">Ulanishingiz tezligini bir necha soniyada tekshiring. Yuklab olish, yuborish va kechikish ko‘rsatkichlarini real vaqt rejimida kuzating.</p>
+        <div class="hero-meta">
+          <span><b class="meta-dot red"></b> Real-time o‘lchov</span>
+          <span><b class="meta-dot yellow"></b> Bepul test</span>
+          <span><b class="meta-dot white"></b> Brauzer orqali</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="mini-stat">
+          <span class="mini-icon red-icon">↓</span>
+          <div><small>DOWNLOAD</small><strong id="heroDownload">— <em>Mbps</em></strong></div>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-icon yellow-icon">↑</span>
+          <div><small>UPLOAD</small><strong id="heroUpload">— <em>Mbps</em></strong></div>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-icon white-icon">⌁</span>
+          <div><small>LATENCY</small><strong id="heroPing">— <em>ms</em></strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="test-layout">
+      <div class="test-card panel">
+        <div class="card-heading">
+          <div><span class="section-kicker">01 / SPEED DIAGNOSTICS</span><h2>Tezlik testi</h2></div>
+          <span class="secure-label"><span></span> Cloudflare test server</span>
+        </div>
+        <div class="gauge-wrap">
+          <div class="gauge" id="gauge">
+            <svg class="gauge-svg" viewBox="0 0 360 220" role="img" aria-label="Internet tezligi ko‘rsatkichi">
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#e52424"/>
+                  <stop offset="55%" stop-color="#ffd600"/>
+                  <stop offset="100%" stop-color="#ffffff"/>
+                </linearGradient>
+              </defs>
+              <path class="gauge-track" d="M 42 188 A 138 138 0 0 1 318 188"/>
+              <path class="gauge-progress" id="gaugeProgress" d="M 42 188 A 138 138 0 0 1 318 188"/>
+              <line class="gauge-needle" id="gaugeNeedle" x1="180" y1="188" x2="180" y2="68"/>
+              <circle class="gauge-hub" cx="180" cy="188" r="9"/>
+              <text class="gauge-min" x="35" y="211">0</text>
+              <text class="gauge-max" x="325" y="211">1000+</text>
+            </svg>
+            <div class="gauge-reading">
+              <div class="reading-number" id="speedValue">0.0</div>
+              <div class="reading-unit">Mbps</div>
+              <div class="reading-label" id="speedLabel">TESTGA TAYYOR</div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-row">
+          <div class="phase active" id="phasePing"><span class="phase-icon">⌁</span><div><small>Ping</small><b id="phasePingValue">— ms</b></div></div>
+          <div class="phase" id="phaseDownload"><span class="phase-icon">↓</span><div><small>Download</small><b id="phaseDownloadValue">— Mbps</b></div></div>
+          <div class="phase" id="phaseUpload"><span class="phase-icon">↑</span><div><small>Upload</small><b id="phaseUploadValue">— Mbps</b></div></div>
+        </div>
+        <div class="test-controls">
+          <button class="start-button" id="startTest"><span class="button-play">▶</span><span id="startText">TESTNI BOSHLASH</span><span class="button-arrow">↗</span></button>
+          <p class="test-note" id="testStatus">Tayyor bo‘lsangiz, testni boshlang.</p>
+        </div>
+      </div>
+
+      <aside class="results-column">
+        <div class="result-card download-card panel">
+          <div class="result-top"><span class="result-icon">↓</span><span class="result-caption">DOWNLOAD SPEED</span><span class="result-live" id="downloadLive"></span></div>
+          <div class="result-value" id="downloadValue">—<small>Mbps</small></div>
+          <p>Internetdan ma’lumot olish tezligi</p>
+          <div class="result-line"><span></span></div>
+        </div>
+        <div class="result-card upload-card panel">
+          <div class="result-top"><span class="result-icon">↑</span><span class="result-caption">UPLOAD SPEED</span></div>
+          <div class="result-value" id="uploadValue">—<small>Mbps</small></div>
+          <p>Internetga ma’lumot yuborish tezligi</p>
+          <div class="result-line"><span></span></div>
+        </div>
+        <div class="result-card latency-card panel">
+          <div class="result-top"><span class="result-icon">⌁</span><span class="result-caption">PING / LATENCY</span></div>
+          <div class="result-value" id="pingValue">—<small>ms</small></div>
+          <p>Server javob qaytarish vaqti</p>
+          <div class="result-line"><span></span></div>
+        </div>
+        <div class="result-card jitter-card panel">
+          <div class="result-top"><span class="result-icon">≈</span><span class="result-caption">JITTER</span></div>
+          <div class="result-value" id="jitterValue">—<small>ms</small></div>
+          <p>Ping qiymatining o‘zgarishi</p>
+          <div class="result-line"><span></span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="panel info-panel">
+        <div class="section-heading"><div><span class="section-kicker">02 / CONNECTION</span><h2>Ulanish ma’lumotlari</h2></div><span class="connection-badge"><i></i> Brauzer</span></div>
+        <div class="connection-grid">
+          <div><small>Ulanish turi</small><strong id="connectionType">Aniqlanmoqda</strong></div>
+          <div><small>Taxminiy tarmoq tezligi</small><strong id="effectiveType">—</strong></div>
+          <div><small>Qurilma</small><strong id="deviceType">—</strong></div>
+          <div><small>Server</small><strong>Cloudflare · Global</strong></div>
+        </div>
+        <p class="info-footnote">Brauzer ko‘rsatadigan tarmoq ma’lumotlari mavjud bo‘lsa ko‘rsatiladi. Bu ma’lumotlar har doim ham provayder tezligini anglatmaydi.</p>
+      </div>
+      <div class="panel history-preview" id="history">
+        <div class="section-heading"><div><span class="section-kicker">03 / YOUR ACTIVITY</span><h2>So‘nggi testlar</h2></div><button class="text-button" id="viewHistory">Barchasi <span>↗</span></button></div>
+        <div id="recentList" class="recent-list"><div class="empty-state">Hozircha testlar mavjud emas.<br> Birinchi testingizni boshlang.</div></div>
+      </div>
+    </section>
+
+    <section class="about-strip" id="about">
+      <div><span class="section-kicker">WHY SPEEDTEST PRO</span><h2>Tezlikni biling.<br><span>Ulanishni nazorat qiling.</span></h2></div>
+      <p>SPEEDTEST PRO brauzeringizdan foydalanib internet ulanishini tekshiradi. Natijalar qurilma, Wi-Fi signali, server masofasi va tarmoq yuklamasiga qarab farq qilishi mumkin.</p>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark"><span></span><span></span><span></span></span><span>SPEEDTEST<span class="brand-pro"> PRO</span></span></a><span>© <span id="year"></span> SPEEDTEST PRO. Barcha huquqlar himoyalangan.</span><span class="footer-tag">BUILT FOR SPEED <b>✦</b></span></footer>
+
+  <div class="modal-backdrop" id="historyModal" aria-hidden="true">
+    <section class="modal history-modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+      <div class="modal-header"><div><span class="section-kicker">YOUR PERFORMANCE LOG</span><h2 id="historyTitle">Testlar tarixi</h2></div><button class="close-button" data-close="historyModal">×</button></div>
+      <div class="history-table-wrap"><table><thead><tr><th>Sana</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th></tr></thead><tbody id="historyTable"></tbody></table></div>
+      <div class="modal-footer"><span id="historyCount">0 ta test</span><button class="subtle-button danger-text" id="clearHistory">Tarixni tozalash</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <section class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="modal-header"><div><span class="section-kicker">CONTROL CENTER</span><h2 id="adminTitle">Admin panel</h2></div><button class="close-button" data-close="adminModal">×</button></div>
+      <div id="adminLogin" class="login-box">
+        <div class="admin-lock">⌑</div><h3>Administrator kirishi</h3><p>Panelni boshqarish uchun login va parolni kiriting.</p>
+        <label>Login<input id="adminUsername" autocomplete="username" placeholder="Login"></label>
+        <label>Parol<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Parol"></label>
+        <p class="login-error" id="loginError"></p>
+        <button class="start-button compact" id="adminLoginButton">KIRISH <span>↗</span></button>
+        <small class="demo-hint">Demo kirish: admin / speed1234</small>
+      </div>
+      <div id="adminDashboard" class="admin-dashboard hidden">
+        <div class="admin-stats">
+          <div><small>Jami testlar</small><strong id="adminTotal">0</strong></div>
+          <div><small>O‘rtacha download</small><strong id="adminAverage">0 <em>Mbps</em></strong></div>
+          <div><small>Eng yuqori download</small><strong id="adminBest">0 <em>Mbps</em></strong></div>
+        </div>
+        <div class="admin-setting"><div><b>Sayt nomi</b><small>Brend nomini boshqarish</small></div><input id="siteNameInput" value="SPEEDTEST PRO" maxlength="28"></div>
+        <div class="admin-setting"><div><b>Test serveri</b><small>O‘lchov endpointi</small></div><span class="setting-value">Cloudflare global</span></div>
+        <div class="admin-setting"><div><b>Testlar tarixi</b><small>Ushbu brauzerda saqlangan</small></div><button class="subtle-button" id="adminClearHistory">Tarixni tozalash</button></div>
+        <div class="admin-bottom"><span class="admin-session">● Admin sessiyasi faol</span><button class="subtle-button" id="adminLogout">Chiqish</button></div>
+        <p class="security-note">Muhim: bu statik demo admin panel. Login/parol front-end kodida bo‘lgani uchun haqiqiy xavfsizlik bermaydi. Ommaviy saytga chiqarishda server tomonida autentifikatsiya kerak.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
